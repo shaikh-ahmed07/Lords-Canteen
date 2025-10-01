@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunch Menu - Lords College Canteen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="#">Menu ▼</a>
+                <ul class="dropdown">
+                    <li><a href="breakfast.html">Breakfast</a></li>
+                    <li><a href="lunch.html">Lunch</a></li>
+                    <li><a href="freshjuice.html">Fresh Juice</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <a href="cart.html">
+                    🛒 Cart <span id="cart-count">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <header class="header">
+        <h1>Indian Lunch Menu</h1>
+    </header>
+
+    <section id="menu">
+        <div class="item">
+            <h3>Chicken Biryani</h3>
+            <img src="images/chicken biryani.jpeg " alt="#"> <p>Price: ₹120</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Chicken Biryani', 120, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>White Rice with Dal & Papad</h3>
+             <img src="images/White Rice with Dal & Papad.jpeg " alt="#"><p>Price: ₹60</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('White Rice with Dal & Papad', 60, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Korma with Jeera Rice</h3>
+            <img src="images/Korma with Zeera Rice.jpeg " alt="#"><p>Price: ₹80</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Korma with Jeera Rice', 80, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Paratha with Mutton Curry</h3>
+            <img src="images/Paratha with Mutton Curry.jpeg " alt="#"> <p>Price: ₹100</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Paratha with Mutton Curry', 100, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Paneer Butter Masala with Naan</h3>
+            <img src="images/Paneer Butter Masala with Naan.jpeg" alt="#"><p>Price: ₹120</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Paneer Butter Masala with Naan', 120, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Vegetable Pulao</h3>
+             <img src="images/Vegetable Pulao.jpeg" alt="#"> <p>Price: ₹80</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Vegetable Pulao', 80, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Chole Bhature</h3>
+             <img src="images/Chole Bhature.jpeg" alt="#"> <p>Price: ₹70</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Chole Bhature', 70, this)">Add to Order</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Lords College Canteen. All Rights Reserved.</p>
+    </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

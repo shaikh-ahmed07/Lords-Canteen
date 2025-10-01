@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Order - Lords College Canteen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>My Order</h1>
+    </header>
+
+    <div class="cart-container">
+        <div class="cart-info">
+            <span id="cart-count">0</span> items in cart
+        </div>
+
+        <div id="cart-content">
+            <!-- Cart items will be loaded here -->
+        </div>
+
+        <div class="buttons">
+            <button class="continue-btn" onclick="window.location.href='index.html'">Continue Shopping</button>
+            <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+            <button class="checkout-btn" onclick="checkout()">Place Order</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Lords College Canteen. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function loadCart() {
+            try {
+                const stored = sessionStorage.getItem("cart");
+                if (stored) {
+                    cart = JSON.parse(stored);
+                }
+            } catch (e) {
+                cart = [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                sessionStorage.setItem("cart", JSON.stringify(cart));
+            } catch (e) {
+                console.log("Storage not available");
+            }
+        }
+
+        function updateCartCount() {
+            const cartCountEl = document.getElementById("cart-count");
+            if (cartCountEl) {
+                const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountEl.textContent = totalQuantity;
+            }
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+            displayCart();
+        }
+
+        function displayCart() {
+            const cartContent = document.getElementById("cart-content");
+            
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>Your cart is empty</h2>
+                        <p>Add some delicious items from our menu!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let totalPrice = 0;
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                tableHTML += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>₹${item.price}</td>
+                        <td>${item.quantity}</td>
+                        <td>₹${itemTotal}</td>
+                        <td>
+                            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+                <p class="total">Total: ₹${totalPrice}</p>
+            `;
+
+            cartContent.innerHTML = tableHTML;
+            updateCartCount();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                alert("Cart is already empty!");
+                return;
+            }
+            
+            if (confirm("Are you sure you want to clear your cart?")) {
+                cart = [];
+                saveCart();
+                displayCart();
+                alert("Cart cleared successfully!");
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items before placing an order.");
+                return;
+            }
+
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            let orderSummary = "Order Summary:\n\n";
+            cart.forEach(item => {
+                orderSummary += `${item.name} x ${item.quantity} = ₹${item.price * item.quantity}\n`;
+            });
+            orderSummary += `\nTotal Items: ${itemCount}\nTotal Amount: ₹${totalPrice}`;
+
+            alert(orderSummary + "\n\nThank you for your order! Your order has been placed successfully.");
+            
+            cart = [];
+            saveCart();
+            displayCart();
+        }
+
+        loadCart();
+        displayCart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakfast Menu - Lords College Canteen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="#">Menu ▼</a>
+                <ul class="dropdown">
+                    <li><a href="breakfast.html">Breakfast</a></li>
+                    <li><a href="lunch.html">Lunch</a></li>
+                    <li><a href="freshjuice.html">Fresh Juice</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <a href="cart.html">
+                    🛒 Cart <span id="cart-count">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <header class="header">
+        <h1>South Indian Breakfast Menu</h1>
+    </header>
+
+    <section id="menu">
+        <div class="item">
+            <h3>Dosa</h3>
+            <img src="images/dosa.jpeg" alt="Dosa">
+            <p>Price: ₹50</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Dosa', 50, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Idli</h3>
+             <img src="images/idly.jpeg" alt="Dosa">
+            <p>Price: ₹40</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Idli', 40, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Vada</h3>
+            <img src="images/vada.jpeg" alt="Dosa">
+            <p>Price: ₹50</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Vada', 50, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Poori</h3>
+            <img src="images/poori.jpeg" alt="Dosa">
+            <p>Price: ₹60</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Poori', 60, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Mysore Bajji</h3>
+             <img src="images/mysore bajji.jpeg" alt="Dosa">
+            <p>Price: ₹45</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Mysore Bajji', 45, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Paneer Dosa</h3>
+             <img src="images/panner dosa.jpeg" alt="Dosa">
+            <p>Price: ₹70</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Paneer Dosa', 70, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Cheese Dosa</h3>
+             <img src="images/cheese dosa.jpeg" alt="Dosa">
+            <p>Price: ₹80</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Cheese Dosa', 80, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>70mm Dosa</h3>
+             <img src="images/70mm Dosa.jpeg" alt="Dosa">
+               <p>Price: ₹100</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('70mm Dosa', 100, this)">Add to Order</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Lords College Canteen. All Rights Reserved.</p>
+    </footer>
+<script src="cart.js"></script>
+</body>
+</html>

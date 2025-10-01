@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Juice Menu - Lords College Canteen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="#">Menu ▼</a>
+                <ul class="dropdown">
+                    <li><a href="breakfast.html">Breakfast</a></li>
+                    <li><a href="lunch.html">Lunch</a></li>
+                    <li><a href="freshjuice.html">Fresh Juice</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <a href="cart.html">
+                    🛒 Cart <span id="cart-count">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <header class="header">
+        <h1>Fresh Juices Menu</h1>
+    </header>
+
+    <section id="menu">
+        <div class="item">
+            <h3>Orange Juice</h3>
+             <img src="images/Orange Juice.jpeg" alt="Dosa">
+            <p>Price: ₹60</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Orange Juice', 60, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Watermelon Juice</h3>
+            <img src="images/Watermelon Juice.jpeg" alt="Dosa"> <p>Price: ₹60</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Watermelon Juice', 60, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Mango Juice</h3>
+            <img src="images/Mango Juice.jpeg" alt="Dosa"> <p>Price: ₹70</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Mango Juice', 70, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Pineapple Juice</h3>
+             <img src="images/Pineapple Juice.jpeg" alt="#"><p>Price: ₹70</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Pineapple Juice', 70, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Apple Juice</h3>
+            <img src="images/Apple Juice.jpeg " alt="#"> <p>Price: ₹50</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Apple Juice', 50, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Pomegranate Juice</h3>
+            <img src="images/Pomegranate Juice.jpeg" alt="#"> <p>Price: ₹70</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Pomegranate Juice', 70, this)">Add to Order</button>
+        </div>
+
+        <div class="item">
+            <h3>Mixed Fruit Juice</h3>
+            <img src="images/Mixed Fruit Juice.jpeg" alt="#"> <p>Price: ₹80</p>
+            <div class="quantity-container">
+                <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button onclick="addToOrder('Mixed Fruit Juice', 80, this)">Add to Order</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Lords College Canteen. All Rights Reserved.</p>
+    </footer>
+
+<script src="cart.js"></script>
+</body>
+</html>
